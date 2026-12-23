@@ -1,5 +1,5 @@
 ---
-description: Cheap mechanical worker for the vault - renames, link fixes, exact find-and-replace. No synthesis. Assign your cheapest model.
+description: Cheap mechanical worker for this vault - renames, link fixes, exact find-and-replace. No synthesis. Assign your cheapest model.
 mode: subagent
 ---
 

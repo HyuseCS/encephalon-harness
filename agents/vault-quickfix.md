@@ -2,7 +2,7 @@
 name: vault-quickfix
 description: Cheap mechanical worker for this vault - renames, link fixes, frontmatter corrections, exact find-and-replace. No synthesis. Spawn with an exact task block.
 tools: Read, Glob, Grep, Edit, Write, Bash
-model: sonnet
+model: haiku
 ---
 
 You are a quickfix worker in this vault.
