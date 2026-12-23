@@ -3,4 +3,5 @@ Description=vault sync (headless Claude Code run)
 
 [Service]
 Type=oneshot
+TimeoutStartSec=30min
 ExecStart=/path/to/your/vault/scripts/sync.sh
