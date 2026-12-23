@@ -10,7 +10,7 @@ The operation is `AGENTS.md` section 5 (Ingest). Orchestration and worker discip
 ## Arguments
 
 - (none) — process everything at the root of `raw/` (the inbox).
-- `<path or URL>` — ingest that source. A repo URL should go through `/sync add` instead.
+- `<path or URL>` — ingest that source. Workers have no web tool: for a URL, the orchestrator fetches the content and passes it to the worker, or ingests it inline. A repo URL should go through `/sync add` instead.
 
 ## Routing
 

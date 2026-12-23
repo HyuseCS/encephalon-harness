@@ -14,6 +14,7 @@ The checklist is `AGENTS.md` section 5 (Lint). Orchestration and worker discipli
 
 ## Routing
 
+0. Run `python3 scripts/build-index.py --check` first. It finds the mechanical issues without reading pages into context. Give each worker the lines for its territory.
 1. Scoped to one folder → lint inline per the linter role.
-2. Whole vault → follow `harness/Orchestration.md`: one `vault-linter` worker per top-level folder (00–06 plus root files as one territory), merge the ranked findings, fix the mechanical ones, ask before any deletion, one commit if anything changed, log entry.
+2. Whole vault → follow `harness/Orchestration.md`: one `vault-linter` worker per territory (one per top-level folder, plus root files as one territory), merge the ranked findings, fix the mechanical ones, ask before any deletion, one commit if anything changed, log entry.
 3. Report findings to the user as one ranked list, worst first.
