@@ -19,7 +19,7 @@ import sys
 from urllib.parse import quote
 
 VAULT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
-SHA = re.compile(r'[0-9a-f]{40}')
+SHA = re.compile(r'(?:[0-9a-f]{40}|[0-9a-f]{64})')
 SLUG = re.compile(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+')
 DATE = re.compile(r'\d{4}-\d{2}-\d{2}')
 SECRETS = ('.env', '.env.*', '.ssh', '*.pem', '*.key', '*credentials*')
@@ -52,7 +52,7 @@ def text(raw):
 
 def checked_sha(value):
     if not SHA.fullmatch(value):
-        raise Refused('not a 40-character lowercase sha')
+        raise Refused('not a full lowercase sha')
     return value
 
 

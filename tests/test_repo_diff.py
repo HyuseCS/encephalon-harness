@@ -173,6 +173,17 @@ class Local(unittest.TestCase):
             d = self.diff(stamp)
             self.assertEqual((d['status'], d['restamp']), ('anchor_lost', False), stamp)
 
+    def test_sha256_repo(self):
+        self.repo = os.path.join(self.tmp, 'sha256')
+        self.git(self.tmp, 'init', '-q', '-b', 'main', '--object-format=sha256', self.repo)
+        stamp = self.commit('one', '2026-01-01')
+        self.assertEqual(self.diff(stamp)['status'], 'up_to_date')
+        new = self.commit('two', '2026-01-02')
+        d = self.diff(stamp)
+        self.assertEqual((d['status'], d['restamp'], d['target'], d['files']), ('ahead', True, new, ['two']))
+        self.assertEqual(call('local-file', self.repo, new, 'two').stdout, 'x')
+        self.assertEqual(self.diff(stamp[:50])['status'], 'anchor_lost')
+
     def test_unrelated_history_is_a_lost_anchor(self):
         stamp = self.commit('one', '2026-01-01')
         self.git(self.repo, 'checkout', '-q', '--orphan', 'fresh')

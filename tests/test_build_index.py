@@ -160,11 +160,12 @@ class BuildIndex(unittest.TestCase):
         self.problem('sections', page().replace('## What it is', '```\n## What it is\n```'), '## What it is')
 
     def test_synced_commit(self):
-        for bad in ('abcd', 'a' * 40 + ' and a note', 'A' * 40):
+        for bad in ('abcd', 'a' * 50, 'a' * 40 + ' and a note', 'A' * 40):
             self.problem('synced_commit', page(synced_commit=bad), 'Delta.md')
-        self.put('01 Second/Delta.md', page('Delta is last.', synced_commit='a' * 40))
-        self.build()
-        self.check(ok=True)
+        for good in ('a' * 40, 'a' * 64):
+            self.put('01 Second/Delta.md', page('Delta is last.', synced_commit=good))
+            self.build()
+            self.check(ok=True)
 
     def test_orphan(self):
         self.put('Home.md', self.read('Home.md').replace('[[Delta]]', '`[[Delta]]`'))

@@ -25,7 +25,7 @@ HARD = {'index_missing': 'pages missing from index.md',
         'index_layout': 'index.md order or headings out of date',
         'frontmatter': 'missing or malformed frontmatter',
         'sections': 'missing required sections',
-        'synced_commit': 'synced_commit is not a 40-character sha',
+        'synced_commit': 'synced_commit is not a full sha',
         'orphans': 'orphans: no other page links here (root pages excluded)'}
 SOFT = {'open_conflicts': 'open conflicts: no "Resolved YYYY-MM-DD:" line',
         'long_pages': 'pages over %d lines' % MAX_LINES,
@@ -181,7 +181,7 @@ def check(pages, targets):
         absent = [s for s in REQUIRED_SECTIONS if not re.search('^%s[ \t]*$' % s, page.prose, re.M)]
         if absent:
             found['sections'].append('%s: %s' % (page.path, ', '.join(absent)))
-        if 'synced_commit' in page.meta and not re.fullmatch('[0-9a-f]{40}', page.meta['synced_commit'].strip('"\'')):
+        if 'synced_commit' in page.meta and not re.fullmatch('[0-9a-f]{40}|[0-9a-f]{64}', page.meta['synced_commit'].strip('"\'')):
             found['synced_commit'].append(page.path)
         if page.name.lower() not in inbound:
             found['orphans'].append(page.path)
