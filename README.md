@@ -62,7 +62,7 @@ Reads `AGENTS.md` natively. Copy `adapters/opencode/agent/*` into `.opencode/age
 
 ### Antigravity (`agy`)
 
-Reads `AGENTS.md` natively. Copy `adapters/antigravity/agents/` into `.agents/agents/`, and link the skills to `.agents/skills` as for Codex.
+Reads `AGENTS.md` natively. Copy `adapters/antigravity/agents/` into `.agents/agents/`, and link the skills to `.agents/skills` as for Codex. The ingester and linter use the model of your session (`model: inherit`); quickfix uses the fast tier (`model: flash`). To set the thinking effort of the session, use `agy --effort`.
 
 ### Gemini CLI
 
