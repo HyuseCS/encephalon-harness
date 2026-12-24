@@ -12,7 +12,7 @@ You are in this vault. Follow `AGENTS.md` for all writing. This skill adds one o
 ## Arguments
 
 - (none) — full interactive sync: repos + raw/ inbox.
-- `headless` — repos only. No questions, no inbox ingest. Used by the systemd timer.
+- `headless` — repos only. No questions, no inbox ingest. Used by the systemd timer. Change pages with the Edit and Write tools, never with a shell or Python script. The shell runs only these, one per call: `python3 scripts/repo-diff.py`, `python3 scripts/build-index.py`, `git status`, `git add`, `git commit`. Anything else is denied, and one denied call marks the run as failed.
 - `add <url>` — clone a remote repo and ingest it. See "Adding a repo by URL" below.
 - `memories` — optional pass, only when asked: merge Claude Code project memories into the vault. See "Memories pass" below. Never runs as part of a plain or headless sync.
 - `on` — run `systemctl --user enable --now encephalon-sync.timer`, then report status.

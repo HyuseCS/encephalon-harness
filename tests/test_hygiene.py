@@ -51,6 +51,13 @@ class Hygiene(unittest.TestCase):
         for status in statuses:
             self.assertIn("'%s'" % status, code)
 
+    def test_the_skill_names_every_headless_command(self):
+        allow = read('scripts/sync.sh').split('ALLOW=(')[1].split('DENY=(')[0]
+        commands = re.findall(r'Bash\((.+?) \*\)', allow)
+        self.assertEqual(len(commands), 5)
+        line = next(l for l in read('skills/sync/SKILL.md').split('\n') if l.startswith('- `headless`'))
+        self.assertEqual([c for c in commands if '`%s`' % c not in line], [])
+
     def test_readme_install_steps(self):
         steps = next(b for b in re.findall(r'```sh\n(.*?)```', read('README.md'), re.S) if 'cp -r' in b)
         with tempfile.TemporaryDirectory() as tmp:
